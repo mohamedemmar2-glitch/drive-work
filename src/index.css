@@ -1,0 +1,252 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --color-background: #0f1115;
+  --color-card: #1c1f26;
+  --color-card-elevated: #242833;
+  --color-primary: #d32f2f;
+  --color-primary-glow: #ff5252;
+  --color-success: #22c55e;
+  --color-success-glow: #4ade80;
+  --color-muted: #6b7280;
+  --color-muted-fg: #9ca3af;
+  --color-border: #2a2f3a;
+  --color-border-light: #3a4150;
+  --color-text: #ffffff;
+  --color-text-secondary: #c4c9d4;
+  --font-sans: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-background);
+  color: var(--color-text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* React Flow RTL tweaks */
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__minimap {
+  background: rgba(28, 31, 38, 0.9) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.react-flow__controls {
+  display: none;
+}
+
+.react-flow__edge-path {
+  stroke-linecap: round;
+}
+
+.glass {
+  background: rgba(28, 31, 38, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glow-red {
+  box-shadow:
+    0 0 20px rgba(211, 47, 47, 0.45),
+    0 0 40px rgba(211, 47, 47, 0.2);
+}
+
+.glow-green {
+  box-shadow:
+    0 0 16px rgba(34, 197, 94, 0.35),
+    0 0 32px rgba(34, 197, 94, 0.15);
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 16px rgba(211, 47, 47, 0.4),
+      0 0 32px rgba(211, 47, 47, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(211, 47, 47, 0.7),
+      0 0 56px rgba(211, 47, 47, 0.35);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.2s ease-in-out infinite;
+}
+
+@keyframes edge-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animated-edge {
+  stroke-dasharray: 8 8;
+  animation: edge-flow 1s linear infinite;
+}
+
+.playback-edge-active {
+  stroke-dasharray: 10 6;
+  animation: edge-flow 0.55s linear infinite;
+}
+
+.playback-edge-done {
+  stroke-dasharray: none;
+}
+
+@keyframes edge-light {
+  to {
+    stroke-dashoffset: -80;
+  }
+}
+
+.playback-edge-light {
+  stroke-dasharray: 12 48;
+  animation: edge-light 0.7s linear infinite;
+  pointer-events: none;
+}
+
+.react-flow__edges {
+  z-index: 5 !important;
+}
+
+.react-flow__edge-path,
+.react-flow__connection-path {
+  stroke-linecap: round;
+}
+
+.react-flow__edgelabel-renderer {
+  z-index: 10 !important;
+  pointer-events: none;
+}
+
+.react-flow__edgelabel-renderer > div {
+  pointer-events: none;
+}
+
+.react-flow__edgelabel-renderer button {
+  pointer-events: auto;
+}
+
+.react-flow__nodes {
+  z-index: 3 !important;
+}
+
+.touch-flow {
+  touch-action: none;
+}
+
+@media (max-width: 640px) {
+  .react-flow__minimap {
+    display: none !important;
+  }
+}
+
+
+@keyframes draw-edge {
+  from {
+    stroke-dashoffset: var(--edge-len, 400);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a4150;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* Dialog / Sheet enter-exit (no tailwind-animate plugin) */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+[data-state='open'].fixed.inset-0 {
+  animation: fade-in 0.2s ease forwards;
+}
+
+[data-state='closed'].fixed.inset-0 {
+  animation: fade-out 0.15s ease forwards;
+}
